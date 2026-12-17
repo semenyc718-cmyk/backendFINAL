@@ -1,0 +1,2950 @@
+:root {
+    --font: Arial, sans-serif;
+    --size: 18px;
+    --gap: 24px;
+
+    --bg: #e9dfd1;
+    --paper: #f7f0e7;
+    --sand: #dfcfbb;
+    --brown: #5b4030;
+    --accent: #8b563c;
+    --ink: #38291f;
+    --line: #c9b8a4;
+    --light: #fffaf3;
+}
+
+/* Общие стили */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font: var(--size)/1.5 var(--font);
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.hidden,
+.error:empty {
+    display: none !important;
+}
+
+/* Шапка сайта */
+
+.header,
+.footer {
+    background: var(--brown);
+    color: var(--light);
+    padding: 20px 4%;
+}
+
+.header-content,
+.main {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header-content,
+.chat-header,
+.chat-actions,
+.message-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-content,
+.chat-header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.header h1 {
+    font-size: 34px;
+}
+
+.header-status,
+.footer {
+    font-size: 16px;
+}
+
+.header-status::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #a6d69e;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+/* Основное содержимое */
+
+.main {
+    width: 92%;
+    margin: var(--gap) auto;
+}
+
+/* Авторизация и регистрация */
+
+.login-section {
+    max-width: 500px;
+    margin: auto;
+}
+
+.auth-form,
+.chat-container,
+.help-section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+}
+
+.auth-form,
+.help-section,
+.chat-header {
+    padding: var(--gap);
+}
+
+h2 {
+    font-size: 28px;
+    line-height: 1.25;
+}
+
+.auth-form > p,
+.chat-header p {
+    font-size: 16px;
+    margin-top: 6px;
+}
+
+.auth-form label {
+    display: block;
+    margin: 16px 0 5px;
+}
+
+.auth-form form button {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 16px;
+}
+
+.auth-switch button {
+    background: transparent;
+    color: var(--accent);
+    text-decoration: underline;
+    padding: 4px;
+}
+
+/* Поля ввода */
+
+input,
+button {
+    font: inherit;
+    border-radius: 10px;
+    min-height: 46px;
+}
+
+input {
+    background: var(--light);
+    border: 1px solid #93755c;
+    color: var(--ink);
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+}
+
+input::placeholder {
+    color: #736254;
+}
+
+input:focus,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Кнопки */
+
+button {
+    background: var(--accent);
+    color: white;
+    border: 0;
+    padding: 10px 18px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover:enabled {
+    filter: brightness(0.86);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.secondary-button {
+    background: var(--brown);
+}
+
+/* Сообщения об ошибках */
+
+.error {
+    color: #a33d2d;
+    font-size: 16px;
+}
+
+.chat-error {
+    padding: 0 var(--gap) 12px;
+}
+
+/* Заголовок чата */
+
+.chat-actions {
+    flex-wrap: wrap;
+}
+
+.chat-header {
+    border-bottom: 1px solid var(--line);
+}
+
+/* Область переписки */
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    height: clamp(300px, 54dvh, 620px);
+
+    overflow-y: auto;
+    padding: var(--gap);
+}
+
+/* Общие стили сообщений */
+
+.message {
+    flex-shrink: 0;
+    max-width: 76%;
+    padding: 14px 18px;
+    border-radius: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* Сообщения бота */
+
+.bot-message {
+    align-self: flex-start;
+    background: var(--sand);
+    border-bottom-left-radius: 4px;
+}
+
+.bot-message::before {
+    content: "BookHelp";
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--brown);
+    margin-bottom: 4px;
+}
+
+/* Сообщения пользователя */
+
+.user-message {
+    align-self: flex-end;
+    background: var(--brown);
+    color: var(--light);
+    border-bottom-right-radius: 4px;
+}
+
+/* Индикатор печати */
+
+.typing-indicator {
+    padding: 8px var(--gap);
+    font-size: 16px;
+}
+
+/* Форма отправки сообщения */
+
+.message-form {
+    padding: 18px var(--gap);
+    border-top: 1px solid var(--line);
+}
+
+.message-form input {
+    flex: 1;
+    border: 2px solid var(--accent);
+}
+
+.message-form button {
+    align-self: stretch;
+}
+
+/* Раздел помощи */
+
+.help-section {
+    margin-top: var(--gap);
+    background: var(--sand);
+}
+
+.help-section h3 {
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.help-topics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.help-topic {
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 17px;
+}
+
+.help-topic span {
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Подвал сайта */
+
+.footer {
+    text-align: center;
+}
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1024px) {
+
+    :root {
+        --gap: 18px;
+    }
+
+    .help-topics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .message {
+        max-width: 85%;
+    }
+}
+
+/* Адаптация для телефонов */
+
+@media (max-width: 600px) {
+
+    :root {
+        --size: 16px;
+        --gap: 14px;
+    }
+
+    .main {
+        width: 95%;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .help-section h3 {
+        font-size: 21px;
+    }
+
+    .chat-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .chat-actions,
+    .message-form {
+        gap: 8px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 10px 12px;
+    }
+
+    .message {
+        max-width: 92%;
+        padding: 12px;
+    }
+
+    .chat-messages {
+        height: 48dvh;
+        min-height: 230px;
+    }
+
+    .help-topics {
+        grid-template-columns: 1fr;
+    }
+
+    .help-topic {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        font-size: 16px;
+    }
+}
+
+/* Адаптация для маленьких телефонов */
+
+@media (max-width: 400px) {
+
+    .message-form {
+        flex-direction: column;
+    }
+
+    .message-form input {
+        flex: auto;
+    }
+}:root {
+    --font: Arial, sans-serif;
+    --size: 18px;
+    --gap: 24px;
+
+    --bg: #e9dfd1;
+    --paper: #f7f0e7;
+    --sand: #dfcfbb;
+    --brown: #5b4030;
+    --accent: #8b563c;
+    --ink: #38291f;
+    --line: #c9b8a4;
+    --light: #fffaf3;
+}
+
+/* Общие стили */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font: var(--size)/1.5 var(--font);
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.hidden,
+.error:empty {
+    display: none !important;
+}
+
+/* Шапка сайта */
+
+.header,
+.footer {
+    background: var(--brown);
+    color: var(--light);
+    padding: 20px 4%;
+}
+
+.header-content,
+.main {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header-content,
+.chat-header,
+.chat-actions,
+.message-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-content,
+.chat-header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.header h1 {
+    font-size: 34px;
+}
+
+.header-status,
+.footer {
+    font-size: 16px;
+}
+
+.header-status::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #a6d69e;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+/* Основное содержимое */
+
+.main {
+    width: 92%;
+    margin: var(--gap) auto;
+}
+
+/* Авторизация и регистрация */
+
+.login-section {
+    max-width: 500px;
+    margin: auto;
+}
+
+.auth-form,
+.chat-container,
+.help-section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+}
+
+.auth-form,
+.help-section,
+.chat-header {
+    padding: var(--gap);
+}
+
+h2 {
+    font-size: 28px;
+    line-height: 1.25;
+}
+
+.auth-form > p,
+.chat-header p {
+    font-size: 16px;
+    margin-top: 6px;
+}
+
+.auth-form label {
+    display: block;
+    margin: 16px 0 5px;
+}
+
+.auth-form form button {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 16px;
+}
+
+.auth-switch button {
+    background: transparent;
+    color: var(--accent);
+    text-decoration: underline;
+    padding: 4px;
+}
+
+/* Поля ввода */
+
+input,
+button {
+    font: inherit;
+    border-radius: 10px;
+    min-height: 46px;
+}
+
+input {
+    background: var(--light);
+    border: 1px solid #93755c;
+    color: var(--ink);
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+}
+
+input::placeholder {
+    color: #736254;
+}
+
+input:focus,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Кнопки */
+
+button {
+    background: var(--accent);
+    color: white;
+    border: 0;
+    padding: 10px 18px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover:enabled {
+    filter: brightness(0.86);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.secondary-button {
+    background: var(--brown);
+}
+
+/* Сообщения об ошибках */
+
+.error {
+    color: #a33d2d;
+    font-size: 16px;
+}
+
+.chat-error {
+    padding: 0 var(--gap) 12px;
+}
+
+/* Заголовок чата */
+
+.chat-actions {
+    flex-wrap: wrap;
+}
+
+.chat-header {
+    border-bottom: 1px solid var(--line);
+}
+
+/* Область переписки */
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    height: clamp(300px, 54dvh, 620px);
+
+    overflow-y: auto;
+    padding: var(--gap);
+}
+
+/* Общие стили сообщений */
+
+.message {
+    flex-shrink: 0;
+    max-width: 76%;
+    padding: 14px 18px;
+    border-radius: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* Сообщения бота */
+
+.bot-message {
+    align-self: flex-start;
+    background: var(--sand);
+    border-bottom-left-radius: 4px;
+}
+
+.bot-message::before {
+    content: "BookHelp";
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--brown);
+    margin-bottom: 4px;
+}
+
+/* Сообщения пользователя */
+
+.user-message {
+    align-self: flex-end;
+    background: var(--brown);
+    color: var(--light);
+    border-bottom-right-radius: 4px;
+}
+
+/* Индикатор печати */
+
+.typing-indicator {
+    padding: 8px var(--gap);
+    font-size: 16px;
+}
+
+/* Форма отправки сообщения */
+
+.message-form {
+    padding: 18px var(--gap);
+    border-top: 1px solid var(--line);
+}
+
+.message-form input {
+    flex: 1;
+    border: 2px solid var(--accent);
+}
+
+.message-form button {
+    align-self: stretch;
+}
+
+/* Раздел помощи */
+
+.help-section {
+    margin-top: var(--gap);
+    background: var(--sand);
+}
+
+.help-section h3 {
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.help-topics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.help-topic {
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 17px;
+}
+
+.help-topic span {
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Подвал сайта */
+
+.footer {
+    text-align: center;
+}
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1024px) {
+
+    :root {
+        --gap: 18px;
+    }
+
+    .help-topics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .message {
+        max-width: 85%;
+    }
+}
+
+/* Адаптация для телефонов */
+
+@media (max-width: 600px) {
+
+    :root {
+        --size: 16px;
+        --gap: 14px;
+    }
+
+    .main {
+        width: 95%;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .help-section h3 {
+        font-size: 21px;
+    }
+
+    .chat-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .chat-actions,
+    .message-form {
+        gap: 8px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 10px 12px;
+    }
+
+    .message {
+        max-width: 92%;
+        padding: 12px;
+    }
+
+    .chat-messages {
+        height: 48dvh;
+        min-height: 230px;
+    }
+
+    .help-topics {
+        grid-template-columns: 1fr;
+    }
+
+    .help-topic {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        font-size: 16px;
+    }
+}
+
+/* Адаптация для маленьких телефонов */
+
+@media (max-width: 400px) {
+
+    .message-form {
+        flex-direction: column;
+    }
+
+    .message-form input {
+        flex: auto;
+    }
+}:root {
+    --font: Arial, sans-serif;
+    --size: 18px;
+    --gap: 24px;
+
+    --bg: #e9dfd1;
+    --paper: #f7f0e7;
+    --sand: #dfcfbb;
+    --brown: #5b4030;
+    --accent: #8b563c;
+    --ink: #38291f;
+    --line: #c9b8a4;
+    --light: #fffaf3;
+}
+
+/* Общие стили */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font: var(--size)/1.5 var(--font);
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.hidden,
+.error:empty {
+    display: none !important;
+}
+
+/* Шапка сайта */
+
+.header,
+.footer {
+    background: var(--brown);
+    color: var(--light);
+    padding: 20px 4%;
+}
+
+.header-content,
+.main {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header-content,
+.chat-header,
+.chat-actions,
+.message-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-content,
+.chat-header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.header h1 {
+    font-size: 34px;
+}
+
+.header-status,
+.footer {
+    font-size: 16px;
+}
+
+.header-status::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #a6d69e;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+/* Основное содержимое */
+
+.main {
+    width: 92%;
+    margin: var(--gap) auto;
+}
+
+/* Авторизация и регистрация */
+
+.login-section {
+    max-width: 500px;
+    margin: auto;
+}
+
+.auth-form,
+.chat-container,
+.help-section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+}
+
+.auth-form,
+.help-section,
+.chat-header {
+    padding: var(--gap);
+}
+
+h2 {
+    font-size: 28px;
+    line-height: 1.25;
+}
+
+.auth-form > p,
+.chat-header p {
+    font-size: 16px;
+    margin-top: 6px;
+}
+
+.auth-form label {
+    display: block;
+    margin: 16px 0 5px;
+}
+
+.auth-form form button {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 16px;
+}
+
+.auth-switch button {
+    background: transparent;
+    color: var(--accent);
+    text-decoration: underline;
+    padding: 4px;
+}
+
+/* Поля ввода */
+
+input,
+button {
+    font: inherit;
+    border-radius: 10px;
+    min-height: 46px;
+}
+
+input {
+    background: var(--light);
+    border: 1px solid #93755c;
+    color: var(--ink);
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+}
+
+input::placeholder {
+    color: #736254;
+}
+
+input:focus,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Кнопки */
+
+button {
+    background: var(--accent);
+    color: white;
+    border: 0;
+    padding: 10px 18px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover:enabled {
+    filter: brightness(0.86);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.secondary-button {
+    background: var(--brown);
+}
+
+/* Сообщения об ошибках */
+
+.error {
+    color: #a33d2d;
+    font-size: 16px;
+}
+
+.chat-error {
+    padding: 0 var(--gap) 12px;
+}
+
+/* Заголовок чата */
+
+.chat-actions {
+    flex-wrap: wrap;
+}
+
+.chat-header {
+    border-bottom: 1px solid var(--line);
+}
+
+/* Область переписки */
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    height: clamp(300px, 54dvh, 620px);
+
+    overflow-y: auto;
+    padding: var(--gap);
+}
+
+/* Общие стили сообщений */
+
+.message {
+    flex-shrink: 0;
+    max-width: 76%;
+    padding: 14px 18px;
+    border-radius: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* Сообщения бота */
+
+.bot-message {
+    align-self: flex-start;
+    background: var(--sand);
+    border-bottom-left-radius: 4px;
+}
+
+.bot-message::before {
+    content: "BookHelp";
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--brown);
+    margin-bottom: 4px;
+}
+
+/* Сообщения пользователя */
+
+.user-message {
+    align-self: flex-end;
+    background: var(--brown);
+    color: var(--light);
+    border-bottom-right-radius: 4px;
+}
+
+/* Индикатор печати */
+
+.typing-indicator {
+    padding: 8px var(--gap);
+    font-size: 16px;
+}
+
+/* Форма отправки сообщения */
+
+.message-form {
+    padding: 18px var(--gap);
+    border-top: 1px solid var(--line);
+}
+
+.message-form input {
+    flex: 1;
+    border: 2px solid var(--accent);
+}
+
+.message-form button {
+    align-self: stretch;
+}
+
+/* Раздел помощи */
+
+.help-section {
+    margin-top: var(--gap);
+    background: var(--sand);
+}
+
+.help-section h3 {
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.help-topics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.help-topic {
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 17px;
+}
+
+.help-topic span {
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Подвал сайта */
+
+.footer {
+    text-align: center;
+}
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1024px) {
+
+    :root {
+        --gap: 18px;
+    }
+
+    .help-topics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .message {
+        max-width: 85%;
+    }
+}
+
+/* Адаптация для телефонов */
+
+@media (max-width: 600px) {
+
+    :root {
+        --size: 16px;
+        --gap: 14px;
+    }
+
+    .main {
+        width: 95%;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .help-section h3 {
+        font-size: 21px;
+    }
+
+    .chat-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .chat-actions,
+    .message-form {
+        gap: 8px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 10px 12px;
+    }
+
+    .message {
+        max-width: 92%;
+        padding: 12px;
+    }
+
+    .chat-messages {
+        height: 48dvh;
+        min-height: 230px;
+    }
+
+    .help-topics {
+        grid-template-columns: 1fr;
+    }
+
+    .help-topic {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        font-size: 16px;
+    }
+}
+
+/* Адаптация для маленьких телефонов */
+
+@media (max-width: 400px) {
+
+    .message-form {
+        flex-direction: column;
+    }
+
+    .message-form input {
+        flex: auto;
+    }
+}:root {
+    --font: Arial, sans-serif;
+    --size: 18px;
+    --gap: 24px;
+
+    --bg: #e9dfd1;
+    --paper: #f7f0e7;
+    --sand: #dfcfbb;
+    --brown: #5b4030;
+    --accent: #8b563c;
+    --ink: #38291f;
+    --line: #c9b8a4;
+    --light: #fffaf3;
+}
+
+/* Общие стили */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font: var(--size)/1.5 var(--font);
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.hidden,
+.error:empty {
+    display: none !important;
+}
+
+/* Шапка сайта */
+
+.header,
+.footer {
+    background: var(--brown);
+    color: var(--light);
+    padding: 20px 4%;
+}
+
+.header-content,
+.main {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header-content,
+.chat-header,
+.chat-actions,
+.message-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-content,
+.chat-header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.header h1 {
+    font-size: 34px;
+}
+
+.header-status,
+.footer {
+    font-size: 16px;
+}
+
+.header-status::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #a6d69e;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+/* Основное содержимое */
+
+.main {
+    width: 92%;
+    margin: var(--gap) auto;
+}
+
+/* Авторизация и регистрация */
+
+.login-section {
+    max-width: 500px;
+    margin: auto;
+}
+
+.auth-form,
+.chat-container,
+.help-section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+}
+
+.auth-form,
+.help-section,
+.chat-header {
+    padding: var(--gap);
+}
+
+h2 {
+    font-size: 28px;
+    line-height: 1.25;
+}
+
+.auth-form > p,
+.chat-header p {
+    font-size: 16px;
+    margin-top: 6px;
+}
+
+.auth-form label {
+    display: block;
+    margin: 16px 0 5px;
+}
+
+.auth-form form button {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 16px;
+}
+
+.auth-switch button {
+    background: transparent;
+    color: var(--accent);
+    text-decoration: underline;
+    padding: 4px;
+}
+
+/* Поля ввода */
+
+input,
+button {
+    font: inherit;
+    border-radius: 10px;
+    min-height: 46px;
+}
+
+input {
+    background: var(--light);
+    border: 1px solid #93755c;
+    color: var(--ink);
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+}
+
+input::placeholder {
+    color: #736254;
+}
+
+input:focus,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Кнопки */
+
+button {
+    background: var(--accent);
+    color: white;
+    border: 0;
+    padding: 10px 18px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover:enabled {
+    filter: brightness(0.86);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.secondary-button {
+    background: var(--brown);
+}
+
+/* Сообщения об ошибках */
+
+.error {
+    color: #a33d2d;
+    font-size: 16px;
+}
+
+.chat-error {
+    padding: 0 var(--gap) 12px;
+}
+
+/* Заголовок чата */
+
+.chat-actions {
+    flex-wrap: wrap;
+}
+
+.chat-header {
+    border-bottom: 1px solid var(--line);
+}
+
+/* Область переписки */
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    height: clamp(300px, 54dvh, 620px);
+
+    overflow-y: auto;
+    padding: var(--gap);
+}
+
+/* Общие стили сообщений */
+
+.message {
+    flex-shrink: 0;
+    max-width: 76%;
+    padding: 14px 18px;
+    border-radius: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* Сообщения бота */
+
+.bot-message {
+    align-self: flex-start;
+    background: var(--sand);
+    border-bottom-left-radius: 4px;
+}
+
+.bot-message::before {
+    content: "BookHelp";
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--brown);
+    margin-bottom: 4px;
+}
+
+/* Сообщения пользователя */
+
+.user-message {
+    align-self: flex-end;
+    background: var(--brown);
+    color: var(--light);
+    border-bottom-right-radius: 4px;
+}
+
+/* Индикатор печати */
+
+.typing-indicator {
+    padding: 8px var(--gap);
+    font-size: 16px;
+}
+
+/* Форма отправки сообщения */
+
+.message-form {
+    padding: 18px var(--gap);
+    border-top: 1px solid var(--line);
+}
+
+.message-form input {
+    flex: 1;
+    border: 2px solid var(--accent);
+}
+
+.message-form button {
+    align-self: stretch;
+}
+
+/* Раздел помощи */
+
+.help-section {
+    margin-top: var(--gap);
+    background: var(--sand);
+}
+
+.help-section h3 {
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.help-topics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.help-topic {
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 17px;
+}
+
+.help-topic span {
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Подвал сайта */
+
+.footer {
+    text-align: center;
+}
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1024px) {
+
+    :root {
+        --gap: 18px;
+    }
+
+    .help-topics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .message {
+        max-width: 85%;
+    }
+}
+
+/* Адаптация для телефонов */
+
+@media (max-width: 600px) {
+
+    :root {
+        --size: 16px;
+        --gap: 14px;
+    }
+
+    .main {
+        width: 95%;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .help-section h3 {
+        font-size: 21px;
+    }
+
+    .chat-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .chat-actions,
+    .message-form {
+        gap: 8px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 10px 12px;
+    }
+
+    .message {
+        max-width: 92%;
+        padding: 12px;
+    }
+
+    .chat-messages {
+        height: 48dvh;
+        min-height: 230px;
+    }
+
+    .help-topics {
+        grid-template-columns: 1fr;
+    }
+
+    .help-topic {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        font-size: 16px;
+    }
+}
+
+/* Адаптация для маленьких телефонов */
+
+@media (max-width: 400px) {
+
+    .message-form {
+        flex-direction: column;
+    }
+
+    .message-form input {
+        flex: auto;
+    }
+}:root {
+    --font: Arial, sans-serif;
+    --size: 18px;
+    --gap: 24px;
+
+    --bg: #e9dfd1;
+    --paper: #f7f0e7;
+    --sand: #dfcfbb;
+    --brown: #5b4030;
+    --accent: #8b563c;
+    --ink: #38291f;
+    --line: #c9b8a4;
+    --light: #fffaf3;
+}
+
+/* Общие стили */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font: var(--size)/1.5 var(--font);
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.hidden,
+.error:empty {
+    display: none !important;
+}
+
+/* Шапка сайта */
+
+.header,
+.footer {
+    background: var(--brown);
+    color: var(--light);
+    padding: 20px 4%;
+}
+
+.header-content,
+.main {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header-content,
+.chat-header,
+.chat-actions,
+.message-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-content,
+.chat-header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.header h1 {
+    font-size: 34px;
+}
+
+.header-status,
+.footer {
+    font-size: 16px;
+}
+
+.header-status::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #a6d69e;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+/* Основное содержимое */
+
+.main {
+    width: 92%;
+    margin: var(--gap) auto;
+}
+
+/* Авторизация и регистрация */
+
+.login-section {
+    max-width: 500px;
+    margin: auto;
+}
+
+.auth-form,
+.chat-container,
+.help-section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+}
+
+.auth-form,
+.help-section,
+.chat-header {
+    padding: var(--gap);
+}
+
+h2 {
+    font-size: 28px;
+    line-height: 1.25;
+}
+
+.auth-form > p,
+.chat-header p {
+    font-size: 16px;
+    margin-top: 6px;
+}
+
+.auth-form label {
+    display: block;
+    margin: 16px 0 5px;
+}
+
+.auth-form form button {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 16px;
+}
+
+.auth-switch button {
+    background: transparent;
+    color: var(--accent);
+    text-decoration: underline;
+    padding: 4px;
+}
+
+/* Поля ввода */
+
+input,
+button {
+    font: inherit;
+    border-radius: 10px;
+    min-height: 46px;
+}
+
+input {
+    background: var(--light);
+    border: 1px solid #93755c;
+    color: var(--ink);
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+}
+
+input::placeholder {
+    color: #736254;
+}
+
+input:focus,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Кнопки */
+
+button {
+    background: var(--accent);
+    color: white;
+    border: 0;
+    padding: 10px 18px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover:enabled {
+    filter: brightness(0.86);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.secondary-button {
+    background: var(--brown);
+}
+
+/* Сообщения об ошибках */
+
+.error {
+    color: #a33d2d;
+    font-size: 16px;
+}
+
+.chat-error {
+    padding: 0 var(--gap) 12px;
+}
+
+/* Заголовок чата */
+
+.chat-actions {
+    flex-wrap: wrap;
+}
+
+.chat-header {
+    border-bottom: 1px solid var(--line);
+}
+
+/* Область переписки */
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    height: clamp(300px, 54dvh, 620px);
+
+    overflow-y: auto;
+    padding: var(--gap);
+}
+
+/* Общие стили сообщений */
+
+.message {
+    flex-shrink: 0;
+    max-width: 76%;
+    padding: 14px 18px;
+    border-radius: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* Сообщения бота */
+
+.bot-message {
+    align-self: flex-start;
+    background: var(--sand);
+    border-bottom-left-radius: 4px;
+}
+
+.bot-message::before {
+    content: "BookHelp";
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--brown);
+    margin-bottom: 4px;
+}
+
+/* Сообщения пользователя */
+
+.user-message {
+    align-self: flex-end;
+    background: var(--brown);
+    color: var(--light);
+    border-bottom-right-radius: 4px;
+}
+
+/* Индикатор печати */
+
+.typing-indicator {
+    padding: 8px var(--gap);
+    font-size: 16px;
+}
+
+/* Форма отправки сообщения */
+
+.message-form {
+    padding: 18px var(--gap);
+    border-top: 1px solid var(--line);
+}
+
+.message-form input {
+    flex: 1;
+    border: 2px solid var(--accent);
+}
+
+.message-form button {
+    align-self: stretch;
+}
+
+/* Раздел помощи */
+
+.help-section {
+    margin-top: var(--gap);
+    background: var(--sand);
+}
+
+.help-section h3 {
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.help-topics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.help-topic {
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 17px;
+}
+
+.help-topic span {
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Подвал сайта */
+
+.footer {
+    text-align: center;
+}
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1024px) {
+
+    :root {
+        --gap: 18px;
+    }
+
+    .help-topics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .message {
+        max-width: 85%;
+    }
+}
+
+/* Адаптация для телефонов */
+
+@media (max-width: 600px) {
+
+    :root {
+        --size: 16px;
+        --gap: 14px;
+    }
+
+    .main {
+        width: 95%;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .help-section h3 {
+        font-size: 21px;
+    }
+
+    .chat-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .chat-actions,
+    .message-form {
+        gap: 8px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 10px 12px;
+    }
+
+    .message {
+        max-width: 92%;
+        padding: 12px;
+    }
+
+    .chat-messages {
+        height: 48dvh;
+        min-height: 230px;
+    }
+
+    .help-topics {
+        grid-template-columns: 1fr;
+    }
+
+    .help-topic {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        font-size: 16px;
+    }
+}
+
+/* Адаптация для маленьких телефонов */
+
+@media (max-width: 400px) {
+
+    .message-form {
+        flex-direction: column;
+    }
+
+    .message-form input {
+        flex: auto;
+    }
+}:root {
+    --font: Arial, sans-serif;
+    --size: 18px;
+    --gap: 24px;
+
+    --bg: #e9dfd1;
+    --paper: #f7f0e7;
+    --sand: #dfcfbb;
+    --brown: #5b4030;
+    --accent: #8b563c;
+    --ink: #38291f;
+    --line: #c9b8a4;
+    --light: #fffaf3;
+}
+
+/* Общие стили */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font: var(--size)/1.5 var(--font);
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.hidden,
+.error:empty {
+    display: none !important;
+}
+
+/* Шапка сайта */
+
+.header,
+.footer {
+    background: var(--brown);
+    color: var(--light);
+    padding: 20px 4%;
+}
+
+.header-content,
+.main {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header-content,
+.chat-header,
+.chat-actions,
+.message-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-content,
+.chat-header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.header h1 {
+    font-size: 34px;
+}
+
+.header-status,
+.footer {
+    font-size: 16px;
+}
+
+.header-status::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #a6d69e;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+/* Основное содержимое */
+
+.main {
+    width: 92%;
+    margin: var(--gap) auto;
+}
+
+/* Авторизация и регистрация */
+
+.login-section {
+    max-width: 500px;
+    margin: auto;
+}
+
+.auth-form,
+.chat-container,
+.help-section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+}
+
+.auth-form,
+.help-section,
+.chat-header {
+    padding: var(--gap);
+}
+
+h2 {
+    font-size: 28px;
+    line-height: 1.25;
+}
+
+.auth-form > p,
+.chat-header p {
+    font-size: 16px;
+    margin-top: 6px;
+}
+
+.auth-form label {
+    display: block;
+    margin: 16px 0 5px;
+}
+
+.auth-form form button {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 16px;
+}
+
+.auth-switch button {
+    background: transparent;
+    color: var(--accent);
+    text-decoration: underline;
+    padding: 4px;
+}
+
+/* Поля ввода */
+
+input,
+button {
+    font: inherit;
+    border-radius: 10px;
+    min-height: 46px;
+}
+
+input {
+    background: var(--light);
+    border: 1px solid #93755c;
+    color: var(--ink);
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+}
+
+input::placeholder {
+    color: #736254;
+}
+
+input:focus,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Кнопки */
+
+button {
+    background: var(--accent);
+    color: white;
+    border: 0;
+    padding: 10px 18px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover:enabled {
+    filter: brightness(0.86);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.secondary-button {
+    background: var(--brown);
+}
+
+/* Сообщения об ошибках */
+
+.error {
+    color: #a33d2d;
+    font-size: 16px;
+}
+
+.chat-error {
+    padding: 0 var(--gap) 12px;
+}
+
+/* Заголовок чата */
+
+.chat-actions {
+    flex-wrap: wrap;
+}
+
+.chat-header {
+    border-bottom: 1px solid var(--line);
+}
+
+/* Область переписки */
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    height: clamp(300px, 54dvh, 620px);
+
+    overflow-y: auto;
+    padding: var(--gap);
+}
+
+/* Общие стили сообщений */
+
+.message {
+    flex-shrink: 0;
+    max-width: 76%;
+    padding: 14px 18px;
+    border-radius: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* Сообщения бота */
+
+.bot-message {
+    align-self: flex-start;
+    background: var(--sand);
+    border-bottom-left-radius: 4px;
+}
+
+.bot-message::before {
+    content: "BookHelp";
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--brown);
+    margin-bottom: 4px;
+}
+
+/* Сообщения пользователя */
+
+.user-message {
+    align-self: flex-end;
+    background: var(--brown);
+    color: var(--light);
+    border-bottom-right-radius: 4px;
+}
+
+/* Индикатор печати */
+
+.typing-indicator {
+    padding: 8px var(--gap);
+    font-size: 16px;
+}
+
+/* Форма отправки сообщения */
+
+.message-form {
+    padding: 18px var(--gap);
+    border-top: 1px solid var(--line);
+}
+
+.message-form input {
+    flex: 1;
+    border: 2px solid var(--accent);
+}
+
+.message-form button {
+    align-self: stretch;
+}
+
+/* Раздел помощи */
+
+.help-section {
+    margin-top: var(--gap);
+    background: var(--sand);
+}
+
+.help-section h3 {
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.help-topics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.help-topic {
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 17px;
+}
+
+.help-topic span {
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Подвал сайта */
+
+.footer {
+    text-align: center;
+}
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1024px) {
+
+    :root {
+        --gap: 18px;
+    }
+
+    .help-topics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .message {
+        max-width: 85%;
+    }
+}
+
+/* Адаптация для телефонов */
+
+@media (max-width: 600px) {
+
+    :root {
+        --size: 16px;
+        --gap: 14px;
+    }
+
+    .main {
+        width: 95%;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .help-section h3 {
+        font-size: 21px;
+    }
+
+    .chat-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .chat-actions,
+    .message-form {
+        gap: 8px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 10px 12px;
+    }
+
+    .message {
+        max-width: 92%;
+        padding: 12px;
+    }
+
+    .chat-messages {
+        height: 48dvh;
+        min-height: 230px;
+    }
+
+    .help-topics {
+        grid-template-columns: 1fr;
+    }
+
+    .help-topic {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        font-size: 16px;
+    }
+}
+
+/* Адаптация для маленьких телефонов */
+
+@media (max-width: 400px) {
+
+    .message-form {
+        flex-direction: column;
+    }
+
+    .message-form input {
+        flex: auto;
+    }
+}:root {
+    --font: Arial, sans-serif;
+    --size: 18px;
+    --gap: 24px;
+
+    --bg: #e9dfd1;
+    --paper: #f7f0e7;
+    --sand: #dfcfbb;
+    --brown: #5b4030;
+    --accent: #8b563c;
+    --ink: #38291f;
+    --line: #c9b8a4;
+    --light: #fffaf3;
+}
+
+/* Общие стили */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font: var(--size)/1.5 var(--font);
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.hidden,
+.error:empty {
+    display: none !important;
+}
+
+/* Шапка сайта */
+
+.header,
+.footer {
+    background: var(--brown);
+    color: var(--light);
+    padding: 20px 4%;
+}
+
+.header-content,
+.main {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header-content,
+.chat-header,
+.chat-actions,
+.message-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-content,
+.chat-header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.header h1 {
+    font-size: 34px;
+}
+
+.header-status,
+.footer {
+    font-size: 16px;
+}
+
+.header-status::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #a6d69e;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+/* Основное содержимое */
+
+.main {
+    width: 92%;
+    margin: var(--gap) auto;
+}
+
+/* Авторизация и регистрация */
+
+.login-section {
+    max-width: 500px;
+    margin: auto;
+}
+
+.auth-form,
+.chat-container,
+.help-section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+}
+
+.auth-form,
+.help-section,
+.chat-header {
+    padding: var(--gap);
+}
+
+h2 {
+    font-size: 28px;
+    line-height: 1.25;
+}
+
+.auth-form > p,
+.chat-header p {
+    font-size: 16px;
+    margin-top: 6px;
+}
+
+.auth-form label {
+    display: block;
+    margin: 16px 0 5px;
+}
+
+.auth-form form button {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 16px;
+}
+
+.auth-switch button {
+    background: transparent;
+    color: var(--accent);
+    text-decoration: underline;
+    padding: 4px;
+}
+
+/* Поля ввода */
+
+input,
+button {
+    font: inherit;
+    border-radius: 10px;
+    min-height: 46px;
+}
+
+input {
+    background: var(--light);
+    border: 1px solid #93755c;
+    color: var(--ink);
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+}
+
+input::placeholder {
+    color: #736254;
+}
+
+input:focus,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Кнопки */
+
+button {
+    background: var(--accent);
+    color: white;
+    border: 0;
+    padding: 10px 18px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover:enabled {
+    filter: brightness(0.86);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.secondary-button {
+    background: var(--brown);
+}
+
+/* Сообщения об ошибках */
+
+.error {
+    color: #a33d2d;
+    font-size: 16px;
+}
+
+.chat-error {
+    padding: 0 var(--gap) 12px;
+}
+
+/* Заголовок чата */
+
+.chat-actions {
+    flex-wrap: wrap;
+}
+
+.chat-header {
+    border-bottom: 1px solid var(--line);
+}
+
+/* Область переписки */
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    height: clamp(300px, 54dvh, 620px);
+
+    overflow-y: auto;
+    padding: var(--gap);
+}
+
+/* Общие стили сообщений */
+
+.message {
+    flex-shrink: 0;
+    max-width: 76%;
+    padding: 14px 18px;
+    border-radius: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* Сообщения бота */
+
+.bot-message {
+    align-self: flex-start;
+    background: var(--sand);
+    border-bottom-left-radius: 4px;
+}
+
+.bot-message::before {
+    content: "BookHelp";
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--brown);
+    margin-bottom: 4px;
+}
+
+/* Сообщения пользователя */
+
+.user-message {
+    align-self: flex-end;
+    background: var(--brown);
+    color: var(--light);
+    border-bottom-right-radius: 4px;
+}
+
+/* Индикатор печати */
+
+.typing-indicator {
+    padding: 8px var(--gap);
+    font-size: 16px;
+}
+
+/* Форма отправки сообщения */
+
+.message-form {
+    padding: 18px var(--gap);
+    border-top: 1px solid var(--line);
+}
+
+.message-form input {
+    flex: 1;
+    border: 2px solid var(--accent);
+}
+
+.message-form button {
+    align-self: stretch;
+}
+
+/* Раздел помощи */
+
+.help-section {
+    margin-top: var(--gap);
+    background: var(--sand);
+}
+
+.help-section h3 {
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.help-topics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.help-topic {
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 17px;
+}
+
+.help-topic span {
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Подвал сайта */
+
+.footer {
+    text-align: center;
+}
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1024px) {
+
+    :root {
+        --gap: 18px;
+    }
+
+    .help-topics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .message {
+        max-width: 85%;
+    }
+}
+
+/* Адаптация для телефонов */
+
+@media (max-width: 600px) {
+
+    :root {
+        --size: 16px;
+        --gap: 14px;
+    }
+
+    .main {
+        width: 95%;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .help-section h3 {
+        font-size: 21px;
+    }
+
+    .chat-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .chat-actions,
+    .message-form {
+        gap: 8px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 10px 12px;
+    }
+
+    .message {
+        max-width: 92%;
+        padding: 12px;
+    }
+
+    .chat-messages {
+        height: 48dvh;
+        min-height: 230px;
+    }
+
+    .help-topics {
+        grid-template-columns: 1fr;
+    }
+
+    .help-topic {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        font-size: 16px;
+    }
+}
+
+/* Адаптация для маленьких телефонов */
+
+@media (max-width: 400px) {
+
+    .message-form {
+        flex-direction: column;
+    }
+
+    .message-form input {
+        flex: auto;
+    }
+}
+/* Расположение элементов страницы */
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.login-section {
+    width: 100%;
+    margin: auto;
+}
+
+.footer {
+    margin-top: auto;
+}

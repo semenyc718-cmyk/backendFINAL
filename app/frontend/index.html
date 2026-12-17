@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookHelp - Служба поддержки</title>
+    <link rel="stylesheet" href="./style.css?v=2">
+    <script src="./script.js" type="module"></script>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-content">
+        <div>
+            <h1>BookHelp</h1>
+            <p>Служба поддержки книжного магазина</p>
+        </div>
+        <span class="header-status">Онлайн</span>
+    </div>
+</header>
+
+<main class="main">
+
+    <section class="login-section" id="login-section">
+        <div class="auth-form">
+            <h2 id="auth-title">Вход в BookHelp</h2>
+            <p id="auth-description">
+                Войдите, чтобы начать общение с поддержкой.
+            </p>
+
+            <form id="auth-form">
+                <label for="username">Имя пользователя</label>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Имя пользователя"
+                    minlength="3"
+                    maxlength="50"
+                    autocomplete="username"
+                    required
+                >
+
+                <div id="email-field" class="hidden">
+                    <label for="email">Электронная почта</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Электронная почта"
+                        autocomplete="email"
+                    >
+                </div>
+
+                <label for="password">Пароль</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Пароль"
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" id="auth-button">
+                    Войти
+                </button>
+            </form>
+
+            <p id="auth-error" class="error" role="alert"></p>
+
+            <div class="auth-switch">
+                <span id="auth-switch-text">Нет аккаунта?</span>
+                <button type="button" id="auth-switch-button">
+                    Зарегистрироваться
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="chat-container hidden" id="chat-container">
+        <div class="chat-header">
+            <div>
+                <h2>Чат поддержки</h2>
+                <p>Задайте вопрос, и BookHelp постарается помочь</p>
+            </div>
+
+            <div class="chat-actions">
+                <button type="button" id="new-chat-button">
+                    Очистить чат
+                </button>
+
+                <button type="button" id="logout-button" class="secondary-button">
+                    Выйти
+                </button>
+            </div>
+        </div>
+
+        <div
+            class="chat-messages"
+            id="chat-messages"
+            role="log"
+            aria-live="polite"
+        ></div>
+
+        <div class="typing-indicator hidden" id="typing-indicator">
+            BookHelp печатает...
+        </div>
+
+        <form class="message-form" id="message-form">
+            <input
+                type="text"
+                id="message-input"
+                placeholder="Напишите сообщение..."
+                maxlength="2000"
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" id="send-button">
+                Отправить
+            </button>
+        </form>
+
+        <p id="chat-error" class="error chat-error" role="alert"></p>
+    </section>
+
+    <section class="help-section hidden" id="help-section">
+    <h3>Чем может помочь BookHelp?</h3>
+
+    <div class="help-topics">
+        <div class="help-topic">
+            <span>01</span>
+            <p>Поиск и наличие книг</p>
+        </div>
+
+        <div class="help-topic">
+            <span>02</span>
+            <p>Оформление и отслеживание заказа</p>
+        </div>
+
+        <div class="help-topic">
+            <span>03</span>
+            <p>Доставка и самовывоз</p>
+        </div>
+
+        <div class="help-topic">
+            <span>04</span>
+            <p>Способы оплаты</p>
+        </div>
+
+        <div class="help-topic">
+            <span>05</span>
+            <p>Возврат и обмен</p>
+        </div>
+
+        <div class="help-topic">
+            <span>06</span>
+            <p>Скидки и промокоды</p>
+        </div>
+
+        <div class="help-topic">
+            <span>07</span>
+            <p>Электронные книги и предзаказы</p>
+        </div>
+
+        <div class="help-topic">
+            <span>08</span>
+            <p>График работы и контакты</p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <p>BookHelp © 2026</p>
+    <p>Онлайн-помощник книжного магазина</p>
+</footer>
+
+</body>
+</html>
+
